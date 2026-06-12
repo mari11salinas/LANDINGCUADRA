@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="description" content="Cuadra organiza los gastos de tu proyecto universitario, divide automáticamente las deudas y cobra por ti con recordatorios inteligentes por WhatsApp y correo.">
+<meta name="keywords" content="gastos grupales,universidad,estudiantes,cobros,proyectos académicos,Concepción,fintech">
+<meta property="og:title" content="CUADRA — No vuelvas a perseguir pagos de trabajos grupales">
+<meta property="og:description" content="Registra el gasto una vez. Cuadra divide, notifica y cobra por ti.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F8FAFC">
+<title>CUADRA — Gastos grupales sin el drama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────── */
+:root{
+  --g:#10B981; --gd:#065F46; --gm:#059669; --gi:#ECFDF5; --gl:#D1FAE5;
+  --ind:#6366F1; --indi:#EEF2FF; --indd:#3730A3;
+  --bg:#F8FAFC; --w:#FFFFFF; --t:#0F172A; --t2:#1E293B;
+  --mu:#64748B; --muli:#94A3B8; --bo:#E2E8F0; --bos:#CBD5E1;
+  --re:#EF4444; --rei:#FEF2F2; --redi:#991B1B;
+  --ye:#F59E0B; --yei:#FFFBEB;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --sh-md:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --sh-lg:0 10px 40px rgba(0,0,0,.1);
+  --r:12px; --rl:16px; --rs:8px;
+}
+
+/* ── RESET & BASE ────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ── UTILS ───────────────────────────────────────────── */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.container-sm{max-width:720px;margin:0 auto;padding:0 20px}
+.text-center{text-align:center}
+.fw{font-weight:600}
+.mu{color:var(--mu)}
+.sm{font-size:13px}
+.xs{font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.chip-g{background:var(--gi);color:var(--gd)}
+.chip-r{background:var(--rei);color:var(--redi)}
+.chip-y{background:var(--yei);color:#92400E}
+.chip-i{background:var(--indi);color:var(--indd)}
+.chip-s{background:#F1F5F9;color:#475569}
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--r);padding:0 24px;height:48px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--g);color:#fff}
+.btn-primary:hover{background:var(--gm);transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,185,129,.3)}
+.btn-secondary{background:var(--w);color:var(--g);border:1.5px solid var(--g)}
+.btn-secondary:hover{background:var(--gi)}
+.btn-premium{background:linear-gradient(135deg,#059669,#10B981);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.3)}
+.btn-premium:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(16,185,129,.4)}
+.btn-ghost{background:transparent;color:var(--mu);border:1px solid var(--bo)}
+.btn-ghost:hover{background:var(--bg);border-color:var(--bos)}
+.btn-lg{height:54px;padding:0 32px;font-size:16px;border-radius:var(--rl)}
+
+/* ── CARDS ───────────────────────────────────────────── */
+.card{background:var(--w);border-radius:var(--rl);border:0.5px solid var(--bo);box-shadow:var(--sh)}
+.card-p{padding:24px}
+.card-p-sm{padding:16px}
+
+/* ── PROGRESS ────────────────────────────────────────── */
+.prog{background:#E2E8F0;border-radius:4px;height:6px;overflow:hidden}
+.prog-fill{height:100%;background:var(--g);border-radius:4px}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:100;background:rgba(248,250,252,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0.5px solid var(--bo)}
+.nav-inner{display:flex;align-items:center;gap:16px;height:60px}
+.nav-logo{font-size:20px;font-weight:800;color:var(--g);letter-spacing:-0.5px;flex:1}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--mu);transition:color .15s}
+.nav-links a:hover{color:var(--t)}
+.nav-cta{display:flex;gap:8px;align-items:center}
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero{padding:80px 0 60px;text-align:center;background:var(--w);border-bottom:0.5px solid var(--bo)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gi);color:var(--gd);font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--g);border-radius:50%}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:18px;color:var(--t)}
+.hero h1 em{font-style:normal;color:var(--g)}
+.hero-sub{font-size:18px;color:var(--mu);max-width:520px;margin:0 auto 32px;line-height:1.6}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-social{display:flex;align-items:center;gap:20px;justify-content:center;margin-top:24px}
+.hero-social-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+.hero-social-num{font-weight:700;color:var(--t)}
+
+/* ── DEMO PREVIEW ─────────────────────────────────────── */
+.demo-wrap{padding:48px 0;background:var(--bg)}
+.demo-card{background:var(--w);border-radius:var(--rl);border:0.5px solid var(--bo);box-shadow:var(--sh-lg);overflow:hidden;max-width:400px;margin:0 auto}
+.demo-topbar{padding:14px 16px;border-bottom:0.5px solid var(--bo);display:flex;align-items:center;gap:10px}
+.demo-topbar-title{font-size:15px;font-weight:600;flex:1}
+.demo-content{padding:16px}
+.demo-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.demo-stat{background:var(--bg);border-radius:var(--rs);padding:10px 12px;border:0.5px solid var(--bo)}
+.demo-stat-num{font-size:18px;font-weight:700}
+.demo-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.av-g{background:var(--gi);color:var(--gd)}
+.av-i{background:var(--indi);color:var(--indd)}
+.av-y{background:var(--yei);color:#92400E}
+.av-r{background:var(--rei);color:var(--redi)}
+
+/* ── WHATSAPP MOCK ───────────────────────────────────── */
+.wa-mock{background:var(--w);border-radius:var(--rl);border:0.5px solid var(--bo);box-shadow:var(--sh-md);overflow:hidden;max-width:340px;margin:0 auto}
+.wa-header{background:#075E54;padding:12px 14px;color:#fff;display:flex;align-items:center;gap:10px}
+.wa-header-name{font-size:14px;font-weight:600}
+.wa-header-sub{font-size:11px;opacity:.8}
+.wa-body{padding:10px 12px;background:#E5DDD5;display:flex;flex-direction:column;gap:6px;min-height:160px}
+.wa-msg{background:#fff;border-radius:8px 8px 8px 0;padding:8px 10px;font-size:12px;max-width:75%;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.wa-msg.own{background:#DCF8C6;align-self:flex-end;border-radius:8px 8px 0 8px}
+.wa-msg.lost{opacity:.4}
+.wa-time{font-size:10px;color:#8A9B8A;text-align:right;margin-top:2px}
+.wa-msg-highlight{background:#fff;border-radius:8px;border-left:3px solid var(--g);padding:8px 10px;font-size:12px;margin:4px 0}
+.wa-lost-chip{background:var(--rei);color:var(--redi);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;text-align:center;margin-top:4px}
+
+/* ── SECTION HEADERS ─────────────────────────────────── */
+.section{padding:72px 0}
+.section-alt{background:var(--w)}
+.eyebrow{font-size:12px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.section-title{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+.section-sub{font-size:16px;color:var(--mu);max-width:500px;line-height:1.65}
+.section-sub.center{margin:0 auto}
+
+/* ── PROBLEM GRID ────────────────────────────────────── */
+.problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:40px}
+@media(min-width:768px){.problem-grid{grid-template-columns:repeat(4,1fr)}}
+.problem-card{background:var(--w);border-radius:var(--r);border:0.5px solid var(--bo);padding:18px;box-shadow:var(--sh)}
+.problem-icon{font-size:22px;margin-bottom:10px}
+.problem-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.problem-desc{font-size:12px;color:var(--mu);line-height:1.5}
+
+/* ── STEPS ───────────────────────────────────────────── */
+.steps-grid{display:grid;gap:16px;margin-top:40px}
+@media(min-width:768px){.steps-grid{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--w);border-radius:var(--rl);border:0.5px solid var(--bo);padding:24px;box-shadow:var(--sh);position:relative}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step-title{font-size:16px;font-weight:600;margin-bottom:6px}
+.step-desc{font-size:13px;color:var(--mu);line-height:1.6}
+.step-connector{display:none}
+@media(min-width:768px){.step-connector{display:block;position:absolute;top:36px;right:-18px;width:36px;height:2px;background:linear-gradient(90deg,var(--g),var(--gl));z-index:1}}
+
+/* ── FEATURES ────────────────────────────────────────── */
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(min-width:768px){.features-grid{grid-template-columns:repeat(3,1fr)}}
+.feature-card{background:var(--w);border-radius:var(--r);border:0.5px solid var(--bo);padding:20px;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
+.feature-card:hover{border-color:var(--g);box-shadow:0 4px 16px rgba(16,185,129,.1)}
+.feature-icon{width:40px;height:40px;border-radius:10px;background:var(--gi);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.feature-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.feature-desc{font-size:12px;color:var(--mu);line-height:1.5}
+
+/* ── COMPARE ─────────────────────────────────────────── */
+.compare-table{width:100%;border-collapse:collapse;margin-top:32px}
+.compare-table th{padding:12px 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:var(--bg);border-bottom:1px solid var(--bo)}
+.compare-table th:first-child{text-align:left}
+.compare-table th:nth-child(2){color:var(--redi)}
+.compare-table th:nth-child(3){color:var(--gd)}
+.compare-table td{padding:12px 16px;border-bottom:0.5px solid var(--bo);font-size:14px;text-align:center}
+.compare-table td:first-child{text-align:left;font-weight:500;color:var(--t2)}
+.compare-bad{color:var(--redi);background:var(--rei)}
+.compare-good{color:var(--gd);background:var(--gi);font-weight:600}
+.compare-table tr:last-child td{border-bottom:none}
+
+/* ── TESTIMONIALS ────────────────────────────────────── */
+.testi-grid{display:grid;gap:12px;margin-top:40px}
+@media(min-width:640px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
+.testi-card{background:var(--w);border-radius:var(--rl);border:0.5px solid var(--bo);padding:20px;box-shadow:var(--sh)}
+.testi-quote{font-size:14px;color:var(--t2);line-height:1.65;font-style:italic;margin-bottom:14px}
+.testi-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.testi-name{font-size:13px;font-weight:600}
+.testi-role{font-size:11px;color:var(--mu)}
+
+/* ── PLANS ───────────────────────────────────────────── */
+.plans-section{padding:72px 0;background:var(--w)}
+.plans-grid{display:grid;gap:16px;margin-top:40px;max-width:680px;margin-left:auto;margin-right:auto}
+@media(min-width:640px){.plans-grid{grid-template-columns:1fr 1fr}}
+.plan-card{background:var(--bg);border-radius:var(--rl);border:1.5px solid var(--bo);padding:24px;position:relative}
+.plan-card.premium{background:var(--w);border-color:var(--g);box-shadow:0 0 0 3px rgba(16,185,129,.1),var(--sh-md)}
+.plan-popular{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-size:11px;font-weight:700;padding:3px 16px;border-radius:20px;white-space:nowrap}
+.plan-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);margin-bottom:8px}
+.plan-price{font-size:36px;font-weight:800;letter-spacing:-1.5px;line-height:1;margin-bottom:2px}
+.plan-period{font-size:13px;color:var(--gd);font-weight:600;margin-bottom:2px}
+.plan-sub{font-size:11px;color:var(--mu);margin-bottom:18px}
+.plan-divider{height:0.5px;background:var(--bo);margin-bottom:16px}
+.plan-feat{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px}
+.plan-feat-icon{font-size:13px;flex-shrink:0;margin-top:1px}
+.plan-feat-text{color:var(--t2);line-height:1.4}
+.plan-feat-text.muted{color:var(--muli)}
+.plan-cta{margin-top:20px}
+.plans-compare{margin-top:32px;overflow-x:auto}
+
+/* ── NOTIF BLOCKS ────────────────────────────────────── */
+.notif-wa{background:var(--w);border-radius:var(--r);border:1.5px solid #22C55E;overflow:hidden}
+.notif-wa-hdr{background:#F0FDF4;padding:10px 14px;border-bottom:0.5px solid #BBF7D0;display:flex;align-items:center;gap:8px}
+.notif-em{background:var(--w);border-radius:var(--r);border:1.5px solid var(--ind);overflow:hidden}
+.notif-em-hdr{background:var(--indi);padding:10px 14px;border-bottom:0.5px solid #C7D2FE;display:flex;align-items:center;gap:8px}
+.notif-body{padding:12px 14px;font-size:13px;line-height:1.65;background:var(--bg)}
+.notif-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+
+/* ── CTA SECTION ─────────────────────────────────────── */
+.cta-section{padding:80px 0;background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border-top:0.5px solid var(--bo)}
+.cta-card{background:var(--w);border-radius:24px;border:0.5px solid var(--bo);padding:48px 40px;box-shadow:var(--sh-lg);text-align:center;max-width:600px;margin:0 auto}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{background:var(--t);color:#94A3B8;padding:32px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:12px}
+.footer-logo{font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.footer-links{display:flex;gap:20px;font-size:13px}
+.footer-links a{color:#64748B;transition:color .15s}
+.footer-links a:hover{color:#fff}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:639px){
+  .hero{padding:48px 0 40px}
+  .hero h1{font-size:30px;letter-spacing:-1px}
+  .hero-sub{font-size:16px}
+  .section{padding:48px 0}
+  .hero-actions{flex-direction:column;align-items:center}
+  .hero-actions .btn{width:100%;max-width:320px}
+  .nav-links{display:none}
+  .cta-card{padding:32px 20px}
+  .plans-compare .compare-table th:nth-child(3),.plans-compare .compare-table td:nth-child(3){display:none}
+}
+
+/* ── ANIMATIONS ──────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .5s ease both}
+.fade-up-1{animation-delay:.1s}
+.fade-up-2{animation-delay:.2s}
+.fade-up-3{animation-delay:.3s}
+
+/* ── SPA ── */
+.view{display:none;flex-direction:column;min-height:100vh}
+.view.active{display:flex}
+@keyframes vIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.view.active{animation:vIn .18s ease}
+
+/* ── BACK NAV ── */
+.back-nav{display:flex;align-items:center;height:56px;padding:0 12px;background:rgba(248,250,252,.97);backdrop-filter:blur(10px);border-bottom:0.5px solid var(--bo);position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.back-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--gi);border:none;border-radius:10px;cursor:pointer;flex-shrink:0;transition:background .15s}
+.back-btn:hover{background:#A7F3D0}
+.back-btn:active{background:#6EE7B7}
+.back-btn svg{width:22px;height:22px;stroke:var(--g);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.back-logo{font-size:17px;font-weight:800;color:var(--g);letter-spacing:-0.5px;flex:1;padding-left:10px;cursor:pointer}
+.back-title{font-size:15px;font-weight:600;color:var(--t);flex:1;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back-spacer{width:44px;flex-shrink:0}
+
+/* ── INNER VIEWS ── */
+.view-wrap{max-width:520px;margin:0 auto;padding:32px 24px 56px;width:100%}
+.view-wrap-wide{max-width:680px;margin:0 auto;padding:24px 20px 56px;width:100%}
+
+/* ── FORMS ── */
+.fg{margin-bottom:14px}
+.fl{font-size:12px;font-weight:500;color:var(--mu);display:block;margin-bottom:6px}
+input,select{background:var(--w);border:0.5px solid var(--bo);border-radius:var(--rs);color:var(--t);padding:13px 14px;font-size:16px;width:100%;outline:none;font-family:inherit;-webkit-appearance:none;min-height:50px;transition:border .15s}
+input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(16,185,129,.1)}
+
+/* ── PAY TABS ── */
+.pay-tabs{display:flex;background:#F1F5F9;border-radius:var(--r);padding:3px;gap:2px;margin-bottom:20px}
+.pay-tab{flex:1;padding:10px 4px;font-size:12px;font-weight:600;color:var(--mu);cursor:pointer;border-radius:9px;border:none;background:transparent;font-family:inherit;text-align:center;transition:all .15s}
+.pay-tab.on{background:var(--w);color:var(--g);box-shadow:var(--sh)}
+.copy-row{background:var(--bg);border-radius:var(--rs);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:5px 0;border:0.5px solid var(--bo);transition:background .15s}
+.copy-row:hover{background:var(--gi)}
+.pay-sum{background:linear-gradient(135deg,var(--gi),#D1FAE5);border-radius:var(--rl);border:0.5px solid #A7F3D0;padding:18px;margin-bottom:18px}
+.card-logos{display:flex;gap:8px;margin-bottom:14px}
+.clogo{padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700;color:#fff}
+.sec-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0;flex-wrap:wrap}
+.sec-i{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mu)}
+
+/* ── SUCCESS ── */
+.ok-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:44px 24px}
+.ok-icon{width:80px;height:80px;border-radius:50%;background:var(--gi);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:40px;animation:pop .4s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ── DEMO ── */
+.demo-bars{background:var(--w);padding:10px 20px;border-bottom:0.5px solid var(--bo);display:flex;gap:5px;position:sticky;top:56px;z-index:10}
+.demo-bar{flex:1;height:4px;border-radius:2px;transition:background .3s}
+.demo-footer{background:var(--w);border-top:0.5px solid var(--bo);padding:14px 20px;display:flex;gap:10px}
+.btn-full{width:100%;justify-content:center}
+
+</style>
+</head>
+<body>
+
+<!-- ════════ VIEW: LANDING (home) ════════ -->
+<div id="v-home" class="view active" style="flex-direction:column">
+<!-- ── NAV ─────────────────────────────────────────── -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <span class="nav-logo" onclick="goHome()" style="cursor:pointer">cuadra</span>
+      <div class="nav-links">
+        <a onclick="scrollSec('problema')" style="cursor:pointer">Problema</a>
+        <a onclick="scrollSec('como-funciona')" style="cursor:pointer">Cómo funciona</a>
+        <a onclick="scrollSec('planes')" style="cursor:pointer">Planes</a>
+        <a onclick="scrollSec('testimonios')" style="cursor:pointer">Testimonios</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn btn-ghost" style="height:36px;padding:0 16px;font-size:13px" onclick="goView('v-demo')">Ver demo</button>
+        <button class="btn btn-primary" style="height:36px;padding:0 16px;font-size:13px" onclick="goView('v-registro')">Empezar gratis</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container-sm">
+    <div class="hero-badge fade-up">Para estudiantes universitarios de Concepción</div>
+    <h1 class="fade-up fade-up-1">No vuelvas a perseguir<br><em>pagos de trabajos grupales.</em></h1>
+    <p class="hero-sub fade-up fade-up-2">Registra el gasto una vez. Cuadra divide, notifica y cobra por ti — con recordatorio por WhatsApp <em>y</em> correo.</p>
+    <div class="hero-actions fade-up fade-up-3">
+      <button class="btn btn-primary btn-lg" onclick="goView('v-registro')">Crear proyecto gratis →</button>
+      <button class="btn btn-secondary btn-lg" onclick="goView('v-demo')">Ver demo interactiva</button>
+    </div>
+    <div class="hero-social fade-up" style="margin-top:28px">
+      <div class="hero-social-item"><span class="hero-social-num">+500</span> estudiantes</div>
+      <div style="width:4px;height:4px;border-radius:50%;background:var(--bo)"></div>
+      <div class="hero-social-item"><span class="hero-social-num">$0</span> plan gratis siempre</div>
+      <div style="width:4px;height:4px;border-radius:50%;background:var(--bo)"></div>
+      <div class="hero-social-item"><span class="hero-social-num">0</span> descargas para deudores</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO PREVIEW ─────────────────────────────────── -->
+<section class="demo-wrap">
+  <div class="container">
+    <div style="display:grid;gap:24px;align-items:start;max-width:840px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:8px">
+        <p class="eyebrow">Así funciona</p>
+        <h2 class="section-title" style="font-size:26px">Tu cobro se pierde. El de Cuadra, no.</h2>
+      </div>
+      <div style="display:grid;gap:20px;align-items:start">
+        <div style="display:grid;gap:20px;align-items:start">
+          <!-- WhatsApp mock -->
+          <div>
+            <p class="xs mu" style="text-align:center;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Sin Cuadra</p>
+            <div class="wa-mock">
+              <div class="wa-header">
+                <div style="width:36px;height:36px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0">T3</div>
+                <div>
+                  <div class="wa-header-name">Taller 3 Maqueta 🏗️</div>
+                  <div class="wa-header-sub">Camila, Diego, Tomás, tú + 2</div>
+                </div>
+              </div>
+              <div class="wa-body">
+                <div class="wa-msg own">Gente, me deben $4.500 de los materiales 🧾<div class="wa-time">10:35 ✓✓</div></div>
+                <div class="wa-msg lost">jajaja morí con el meme del profe 😂<div class="wa-time">10:36</div></div>
+                <div class="wa-msg lost">JAJAJAJA buenísimo 💀<div class="wa-time">10:40</div></div>
+                <div class="wa-msg lost">alguien sabe dónde imprimir barato?<div class="wa-time">10:41</div></div>
+                <div class="wa-msg lost">Meme_profe_final.jpg 🖼️<div class="wa-time">10:43</div></div>
+              </div>
+              <div style="padding:8px 12px;background:#F0F0F0">
+                <div class="wa-lost-chip">Tu cobro se perdió entre 5 mensajes</div>
+              </div>
+            </div>
+          </div>
+          <!-- App mock -->
+          <div>
+            <p class="xs mu" style="text-align:center;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Con Cuadra</p>
+            <div class="demo-card">
+              <div class="demo-topbar">
+                <div style="font-size:15px;font-weight:800;color:var(--g)">cuadra</div>
+                <div class="demo-topbar-title" style="font-size:14px">Maqueta Estructuras</div>
+                <span class="chip chip-r" style="font-size:10px">4 días</span>
+              </div>
+              <div class="demo-content">
+                <div class="demo-stat-grid">
+                  <div class="demo-stat"><div style="font-size:10px;color:var(--mu);font-weight:500;margin-bottom:2px">RECAUDADO</div><div class="demo-stat-num" style="color:var(--g)">$25.000</div></div>
+                  <div class="demo-stat"><div style="font-size:10px;color:var(--mu);font-weight:500;margin-bottom:2px">PENDIENTE</div><div class="demo-stat-num" style="color:var(--re)">$25.000</div></div>
+                </div>
+                <div class="prog" style="margin-bottom:14px"><div class="prog-fill" style="width:50%"></div></div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--bo)">
+                    <div class="demo-avatar av-g">VR</div>
+                    <div style="flex:1"><div style="font-size:13px;font-weight:600">Valentina Rojas</div><div style="font-size:11px;color:var(--mu)">UdeC · Arquitectura</div></div>
+                    <span class="chip chip-g" style="font-size:10px;padding:2px 8px">Pagado</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--bo)">
+                    <div class="demo-avatar av-i">DM</div>
+                    <div style="flex:1"><div style="font-size:13px;font-weight:600">Diego Muñoz</div><div style="font-size:11px;color:var(--mu)">UCSC · Ing. Civil</div></div>
+                    <span class="chip chip-g" style="font-size:10px;padding:2px 8px">Pagado</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--bo)">
+                    <div class="demo-avatar av-y">CT</div>
+                    <div style="flex:1"><div style="font-size:13px;font-weight:600">Camila Torres</div><div style="font-size:11px;color:var(--mu)">UDD · Diseño</div></div>
+                    <span class="chip chip-y" style="font-size:10px;padding:2px 8px">Pendiente</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;padding:8px 0">
+                    <div class="demo-avatar av-r">MV</div>
+                    <div style="flex:1"><div style="font-size:13px;font-weight:600">Matías Vera</div><div style="font-size:11px;color:var(--mu)">UNAB · Arq.</div></div>
+                    <span class="chip chip-r" style="font-size:10px;padding:2px 8px">Atrasado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEMA ──────────────────────────────────────── -->
+<section class="section section-alt" id="problema">
+  <div class="container">
+    <div class="text-center">
+      <p class="eyebrow">El problema</p>
+      <h2 class="section-title">Siempre hay alguien<br>que pone la plata primero.</h2>
+      <p class="section-sub center">Y ese alguien termina cobrando varias veces, persiguiendo a todo el mundo, y financiando al grupo sin saber cuándo recuperará su plata.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card"><div class="problem-icon">💬</div><div class="problem-title">Mensajes perdidos</div><div class="problem-desc">Tu cobro desaparece entre memes y audios del grupo.</div></div>
+      <div class="problem-card"><div class="problem-icon">❓</div><div class="problem-title">Nadie sabe quién pagó</div><div class="problem-desc">Transferencias sin nombre, sin contexto, sin orden.</div></div>
+      <div class="problem-card"><div class="problem-icon">😬</div><div class="problem-title">Incómodo cobrar</div><div class="problem-desc">Nadie quiere ser el pesado que cobra varias veces.</div></div>
+      <div class="problem-card"><div class="problem-icon">💸</div><div class="problem-title">Financias al grupo</div><div class="problem-desc">Pones la plata y no sabes cuándo la recuperarás.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CÓMO FUNCIONA ─────────────────────────────────── -->
+<section class="section" id="como-funciona">
+  <div class="container">
+    <div class="text-center">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2 class="section-title">Tres pasos.<br>Sin perseguir a nadie.</h2>
+      <p class="section-sub center">Registra una vez y Cuadra se encarga del resto.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Registra el gasto</h3>
+        <p class="step-desc">Agrega el monto, quiénes participan y opcionalmente una foto de la boleta. Toma 10 segundos.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3 class="step-title">División automática</h3>
+        <p class="step-desc">Cuadra calcula cuánto debe cada persona y les notifica al instante por WhatsApp Y correo.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Recordatorios inteligentes</h3>
+        <p class="step-desc">Cuadra envía recordatorios escalados al deadline del proyecto. No a días fijos — al tuyo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ──────────────────────────────────────── -->
+<section class="section section-alt" id="features">
+  <div class="container">
+    <div class="text-center">
+      <p class="eyebrow">Features</p>
+      <h2 class="section-title">Todo lo que necesitas.<br>Nada que no.</h2>
+      <p class="section-sub center">Diseñado para estudiantes que necesitan organizar gastos rápido y sin complicaciones.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🔔</div><h4 class="feature-title">WA + Email duales</h4><p class="feature-desc">Recordatorios automáticos por ambos canales, escalados al deadline del proyecto.</p></div>
+      <div class="feature-card"><div class="feature-icon">📄</div><h4 class="feature-title">Comprobantes de boleta</h4><p class="feature-desc">Adjunta la foto de la boleta. Todos ven en qué se gastó antes de pagar. Cero "¿por qué costó tanto?"</p></div>
+      <div class="feature-card"><div class="feature-icon">🔗</div><h4 class="feature-title">Links sin descarga</h4><p class="feature-desc">Los deudores pagan por link directo. Sin crear cuenta ni descargar nada.</p></div>
+      <div class="feature-card"><div class="feature-icon">⚡</div><h4 class="feature-title">Roles dinámicos</h4><p class="feature-desc">Cualquier integrante puede registrar gastos. Sin tesorero fijo ni jerarquías.</p></div>
+      <div class="feature-card"><div class="feature-icon">📊</div><h4 class="feature-title">Estado en tiempo real</h4><p class="feature-desc">Ve quién pagó, quién está pendiente y cuánto falta para recuperar tu plata.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏦</div><h4 class="feature-title">Datos bancarios seguros</h4><p class="feature-desc">El pagador los registra una vez y aparecen precargados en cada link de cobro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RECORDATORIOS DUALES ──────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;gap:40px;align-items:center;max-width:860px;margin:0 auto">
+      <div style="text-align:center">
+        <p class="eyebrow">Recordatorios duales</p>
+        <h2 class="section-title">Te avisamos por WhatsApp<br>y por correo.</h2>
+        <p class="section-sub center">Cada deudor recibe la notificación por ambos canales. El mensaje incluye monto, descripción, foto de la boleta y link de pago. Escalado según cuánto falta para la entrega académica.</p>
+      </div>
+      <div style="display:grid;gap:12px;max-width:500px;margin:0 auto;width:100%">
+        <div class="notif-wa">
+          <div class="notif-wa-hdr">
+            <div class="notif-icon" style="background:#22C55E">W</div>
+            <div><div style="font-size:13px;font-weight:600;color:#166534">WhatsApp enviado</div><div style="font-size:11px;color:#4ADE80">→ Camila Torres · +56 9 8234 5678</div></div>
+          </div>
+          <div class="notif-body">
+            <div style="font-size:13px">Hola <strong>Camila</strong> 👋 Debes <strong style="color:var(--g)">$9.500</strong> por <strong>"Materiales maderera"</strong> (Maderera San Pedro) en el proyecto <strong>Maqueta Estructuras</strong>. Vence: viernes 23 mayo. Comprobante adjunto.</div>
+            <div style="margin-top:8px;color:var(--ind);font-size:12px;font-weight:600">→ Pagar ahora: cuadra-app.vercel.app/p/camila</div>
+          </div>
+        </div>
+        <div class="notif-em">
+          <div class="notif-em-hdr">
+            <div class="notif-icon" style="background:var(--ind)">@</div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--indd)">Email enviado</div><div style="font-size:11px;color:#818CF8">Asunto: Tienes una deuda en CUADRA — Maqueta Estructuras</div></div>
+          </div>
+          <div class="notif-body">
+            <div style="background:var(--gi);border-radius:6px;padding:10px;border:0.5px solid #A7F3D0;margin-bottom:8px">
+              <div style="font-size:11px;color:var(--mu)">Monto a pagar</div>
+              <div style="font-size:22px;font-weight:700;color:var(--g)">$9.500</div>
+            </div>
+            <div style="font-size:12px;color:var(--mu);margin-bottom:8px">Materiales maderera · Maderera San Pedro · vence 23 mayo</div>
+            <div style="background:var(--g);color:#fff;text-align:center;padding:10px;border-radius:8px;font-weight:600;font-size:13px">Pagar ahora →</div>
+            <div style="font-size:11px;color:var(--mu);text-align:center;margin-top:6px">Marca "Ya pagué" para detener los recordatorios</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARATIVA ───────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center">
+      <p class="eyebrow">Comparación</p>
+      <h2 class="section-title">WhatsApp vs Cuadra</h2>
+      <p class="section-sub center">Deja de usar herramientas que no fueron diseñadas para esto.</p>
+    </div>
+    <div style="overflow-x:auto;margin-top:32px">
+      <table class="compare-table" style="border-radius:var(--rl);overflow:hidden;border:0.5px solid var(--bo)">
+        <thead>
+          <tr style="background:var(--bg)">
+            <th style="text-align:left">Función</th>
+            <th>WhatsApp</th>
+            <th style="color:var(--gd)">Cuadra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Registro de gastos</td><td class="compare-bad">Mensaje que se pierde</td><td class="compare-good">Organizado y persistente</td></tr>
+          <tr><td>Quién debe qué</td><td class="compare-bad">Nadie sabe</td><td class="compare-good">Estado en tiempo real</td></tr>
+          <tr><td>Recordatorios</td><td class="compare-bad">Tú tienes que cobrar</td><td class="compare-good">Automáticos e inteligentes</td></tr>
+          <tr><td>Comprobantes</td><td class="compare-bad">Fotos sueltas</td><td class="compare-good">Boletas adjuntas y visibles</td></tr>
+          <tr><td>El deudor paga</td><td class="compare-bad">Te pide los datos</td><td class="compare-good">Link directo sin descargar</td></tr>
+          <tr><td>Transparencia</td><td class="compare-bad">Nadie sabe el detalle</td><td class="compare-good">Todos ven la boleta</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── PLANES ────────────────────────────────────────── -->
+<section class="plans-section" id="planes">
+  <div class="container">
+    <div class="text-center">
+      <p class="eyebrow">Planes</p>
+      <h2 class="section-title">Empieza gratis.<br>Crece cuando quieras.</h2>
+      <p class="section-sub center">Sin tarjeta para el plan gratis. Sin permanencia.</p>
+    </div>
+    <div class="plans-grid">
+      <!-- GRATIS -->
+      <div class="plan-card">
+        <div class="plan-name">Plan Gratis</div>
+        <div class="plan-price">$0</div>
+        <div class="plan-sub" style="margin-top:4px">Para siempre</div>
+        <div class="plan-divider"></div>
+        <div class="plan-feat"><span class="plan-feat-icon">✓</span><span class="plan-feat-text">3 proyectos activos simultáneos</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon">✓</span><span class="plan-feat-text">Hasta 4 integrantes por proyecto</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon">✓</span><span class="plan-feat-text">División automática partes iguales</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon">✓</span><span class="plan-feat-text">Recordatorio inicial al registrar</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon">✓</span><span class="plan-feat-text">Datos bancarios precargados en el link</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon">✓</span><span class="plan-feat-text">Vista del estado del grupo por link</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--muli)">✗</span><span class="plan-feat-text muted">Sin recordatorios escalados automáticos</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--muli)">✗</span><span class="plan-feat-text muted">Sin comprobantes de boleta</span></div>
+        <div class="plan-cta">
+          <button class="btn btn-secondary" style="width:100%;justify-content:center" onclick="goView('v-registro')">Empezar gratis</button>
+        </div>
+      </div>
+      <!-- PREMIUM -->
+      <div class="plan-card premium">
+        <div class="plan-popular">Más popular</div>
+        <div class="plan-name" style="color:var(--gd)">Plan Premium</div>
+        <div class="plan-price">$4.990</div>
+        <div class="plan-period">por semestre</div>
+        <div class="plan-sub">Menos de $1.000 al mes</div>
+        <div class="plan-divider"></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text"><strong>Proyectos ilimitados</strong> simultáneos</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text"><strong>Hasta 12 integrantes</strong> por proyecto</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text">División igual y por <strong>% personalizado</strong></span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text"><strong>Recordatorios escalados</strong> WA + email al deadline</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text"><strong>Comprobantes de boleta</strong> con foto y local</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text">Datos bancarios precargados en el link</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text">Historial completo por proyecto y semestre</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text">Badge de pagador confiable en perfil</span></div>
+        <div class="plan-feat"><span class="plan-feat-icon" style="color:var(--g)">✓</span><span class="plan-feat-text">Soporte prioritario</span></div>
+        <div class="plan-cta">
+          <button class="btn btn-premium" style="width:100%;justify-content:center" onclick="goView('v-pago')">Activar por $4.990 este semestre →</button>
+          <p style="font-size:11px;color:var(--mu);text-align:center;margin-top:8px">Al vencer te avisamos 7 días antes por WA y email</p>
+        </div>
+      </div>
+    </div>
+    <!-- TABLA COMPARATIVA -->
+    <div class="plans-compare" style="max-width:680px;margin:32px auto 0">
+      <table class="compare-table" style="border-radius:var(--r);overflow:hidden;border:0.5px solid var(--bo)">
+        <thead>
+          <tr><th style="text-align:left">Función</th><th>Gratis</th><th style="color:var(--gd)">Premium</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Proyectos activos</td><td>3</td><td class="compare-good">Ilimitados</td></tr>
+          <tr><td>Integrantes por proyecto</td><td>4</td><td class="compare-good">12</td></tr>
+          <tr><td>Recordatorios automáticos</td><td style="color:var(--redi)">Solo 1</td><td class="compare-good">Escalados WA+Email</td></tr>
+          <tr><td>Comprobantes de boleta</td><td style="color:var(--muli)">No</td><td class="compare-good">Sí, con foto y local</td></tr>
+          <tr><td>División personalizada (%)</td><td style="color:var(--muli)">No</td><td class="compare-good">Sí</td></tr>
+          <tr><td>Historial completo</td><td style="color:var(--muli)">No</td><td class="compare-good">Sí</td></tr>
+          <tr><td>Badge pagador confiable</td><td style="color:var(--muli)">No</td><td class="compare-good">Sí</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIOS ───────────────────────────────────── -->
+<section class="section" id="testimonios">
+  <div class="container">
+    <div class="text-center">
+      <p class="eyebrow">Testimonios</p>
+      <h2 class="section-title">Estudiantes reales.<br>Problemas resueltos.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p class="testi-quote">"Antes tenía que recordarles manualmente a todos. Ahora registro el gasto una vez y listo."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="testi-avatar av-g">VR</div>
+          <div><div class="testi-name">Valentina Rodríguez</div><div class="testi-role">Arquitectura · UdeC</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"En ingeniería siempre hay que comprar componentes. Cuadra me salvó de perseguir a 5 personas por semana."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="testi-avatar av-i">SM</div>
+          <div><div class="testi-name">Sebastián Muñoz</div><div class="testi-role">Ing. Civil · UCSC</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Lo mejor es que mis compañeros ven exactamente en qué se gastó la plata. Cero dramas con las boletas."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="testi-avatar av-y">CE</div>
+          <div><div class="testi-name">Catalina Espinoza</div><div class="testi-role">Diseño · UDD</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Ya no tengo que mandar 5 mensajes al grupo. La app cobra por mí y todos quedan felices."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="testi-avatar av-r">MC</div>
+          <div><div class="testi-name">Martín Contreras</div><div class="testi-role">Arquitectura · UNAB</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Por fin sé exactamente cuánto me deben y quién ya pagó. Antes era un caos total."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="testi-avatar" style="background:#F3E8FF;color:#7C3AED">IF</div>
+          <div><div class="testi-name">Isidora Fuentes</div><div class="testi-role">Ing. Civil Industrial · USS</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Pensé que iba a ser complejo pero son literalmente 3 clics. Mis compañeros lo agradecen."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="testi-avatar" style="background:#FEF3C7;color:#D97706">DP</div>
+          <div><div class="testi-name">Diego Paredes</div><div class="testi-role">Diseño Industrial · UCSC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ─────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <p class="eyebrow" style="margin-bottom:12px">Empieza hoy</p>
+      <h2 class="section-title" style="font-size:32px;margin-bottom:12px">Deja de cobrar<br>manualmente.</h2>
+      <p class="section-sub center" style="margin-bottom:28px">Registra el gasto una vez. Cuadra hace el resto.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="goView('v-registro')">Crear proyecto gratis →</button>
+        <button class="btn btn-premium btn-lg" onclick="goView('v-pago')">Activar Premium — $4.990</button>
+      </div>
+      <p style="font-size:12px;color:var(--mu);margin-top:14px">Sin tarjeta · Sin permanencia · Para estudiantes de Concepción</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">cuadra</div>
+      <div class="footer-links">
+        <a onclick="scrollSec('planes')" style="cursor:pointer">Planes</a>
+        <a onclick="scrollSec('como-funciona')" style="cursor:pointer">Cómo funciona</a>
+        <a onclick="goView('v-demo')" style="cursor:pointer">Demo</a>
+        <a href="mailto:hola@cuadra.app">Contacto</a>
+      </div>
+      <p style="font-size:12px;color:#475569">© 2026 Cuadra · Concepción, Chile</p>
+    </div>
+  </div>
+</footer>
+</div><!-- /v-home -->
+
+
+<!-- ════════ VIEW: REGISTRO ════════ -->
+<div id="v-registro" class="view">
+  <div class="back-nav">
+    <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="back-logo" onclick="goHome()">cuadra</span>
+    <div class="back-spacer"></div>
+  </div>
+  <div class="view-wrap">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="width:60px;height:60px;border-radius:50%;background:var(--gi);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px">🚀</div>
+      <h1 style="font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px">Empieza gratis</h1>
+      <p style="color:var(--mu);font-size:15px">Sin tarjeta. Sin permanencia.</p>
+    </div>
+    <div class="card card-p" style="margin-bottom:14px">
+      <div class="fg"><label class="fl">Nombre completo</label><input type="text" id="reg-nombre" placeholder="Ej: Camila Torres" autocomplete="name"/></div>
+      <div class="fg"><label class="fl">Email</label><input type="email" id="reg-email" placeholder="tu@email.cl" inputmode="email" autocomplete="email"/></div>
+      <div class="fg"><label class="fl">Contraseña</label><input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" autocomplete="new-password"/></div>
+      <div class="fg" style="margin-bottom:0"><label class="fl">WhatsApp (opcional)</label><input type="tel" id="reg-wa" placeholder="+56 9 XXXX XXXX" inputmode="tel"/></div>
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="doRegistro()">Crear mi cuenta gratis →</button>
+    <div style="text-align:center;margin-top:16px">
+      <span style="font-size:13px;color:var(--mu)">¿Ya tienes cuenta? </span>
+      <button onclick="goView('v-login')" style="background:none;border:none;color:var(--g);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Iniciar sesión →</button>
+    </div>
+    <p style="font-size:11px;color:var(--muli);text-align:center;margin-top:24px;line-height:1.6">Al crear tu cuenta aceptas los Términos de Uso y la Política de Privacidad de Cuadra.</p>
+  </div>
+</div>
+
+<!-- ════════ VIEW: LOGIN ════════ -->
+<div id="v-login" class="view">
+  <div class="back-nav">
+    <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="back-logo" onclick="goHome()">cuadra</span>
+    <div class="back-spacer"></div>
+  </div>
+  <div class="view-wrap">
+    <div style="text-align:center;margin-bottom:32px">
+      <h1 style="font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px">Iniciar sesión</h1>
+      <p style="color:var(--mu);font-size:15px">Bienvenida de vuelta.</p>
+    </div>
+    <div class="card card-p" style="margin-bottom:14px">
+      <div class="fg"><label class="fl">Email</label><input type="email" id="login-email" placeholder="tu@email.cl" inputmode="email" autocomplete="email"/></div>
+      <div class="fg" style="margin-bottom:0"><label class="fl">Contraseña</label><input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"/></div>
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">Entrar →</button>
+    <div style="text-align:center;margin-top:16px">
+      <span style="font-size:13px;color:var(--mu)">¿No tienes cuenta? </span>
+      <button onclick="goView('v-registro')" style="background:none;border:none;color:var(--g);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Crear cuenta gratis →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ VIEW: PAGO ════════ -->
+<div id="v-pago" class="view">
+  <div class="back-nav">
+    <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="back-logo" onclick="goHome()">cuadra</span>
+    <span class="back-title">Activar Premium</span>
+  </div>
+  <div class="view-wrap-wide">
+    <div class="pay-sum">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div style="width:44px;height:44px;border-radius:12px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">⭐</div>
+        <div style="flex:1"><div style="font-weight:700;color:var(--gd);font-size:15px">Plan Premium CUADRA</div><div style="font-size:12px;color:var(--gd)">1 semestre · menos de $1.000 al mes</div></div>
+        <div style="font-size:22px;font-weight:800;color:var(--gd)">$4.990</div>
+      </div>
+      <div style="font-size:12px;color:var(--gd);line-height:2;border-top:0.5px solid #A7F3D0;padding-top:10px">✓ Proyectos ilimitados &nbsp;·&nbsp; ✓ 12 integrantes &nbsp;·&nbsp; ✓ Recordatorios WA+Email<br>✓ Comprobantes de boleta &nbsp;·&nbsp; ✓ Historial completo &nbsp;·&nbsp; ✓ Soporte prioritario</div>
+    </div>
+    <div class="pay-tabs">
+      <button class="pay-tab on" id="ptab-card" onclick="showTab('card')">💳 Tarjeta</button>
+      <button class="pay-tab" id="ptab-transfer" onclick="showTab('transfer')">🏦 Transferencia</button>
+      <button class="pay-tab" id="ptab-khipu" onclick="showTab('khipu')">⚡ Khipu</button>
+    </div>
+    <div id="tab-card">
+      <div class="card-logos">
+        <div class="clogo" style="background:#1A1F71">VISA</div>
+        <div class="clogo" style="background:#EB001B">MC</div>
+        <div class="clogo" style="background:#003087">Redcompra</div>
+      </div>
+      <div class="fg"><label class="fl">Número de tarjeta</label><input type="text" id="card-num" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"/></div>
+      <div class="fg"><label class="fl">Nombre en la tarjeta</label><input type="text" id="card-name" placeholder="COMO APARECE EN LA TARJETA" style="text-transform:uppercase"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="fg"><label class="fl">Vencimiento MM/AA</label><input type="text" id="card-exp" inputmode="numeric" placeholder="MM/AA" maxlength="5" oninput="fmtExp(this)"/></div>
+        <div class="fg"><label class="fl">CVV 🔒</label><input type="text" id="card-cvv" inputmode="numeric" placeholder="123" maxlength="4"/></div>
+      </div>
+      <div class="sec-row">
+        <span class="sec-i">🔒 SSL seguro</span>
+        <span class="sec-i">🛡️ Datos encriptados</span>
+        <span class="sec-i">✅ Pago protegido</span>
+      </div>
+      <button class="btn btn-premium btn-full" style="height:54px;font-size:16px;border-radius:14px" onclick="confirmarPago('card')">Activar mi Premium ahora →</button>
+    </div>
+    <div id="tab-transfer" style="display:none">
+      <div class="card" style="padding:6px 4px;margin-bottom:12px">
+        <p style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;padding:8px 12px 4px">Datos bancarios de Cuadra</p>
+        <div class="copy-row" onclick="copiar('Banco Estado','cp-banco')"><div><div style="font-size:11px;color:var(--mu)">Banco</div><div style="font-weight:600">Banco Estado</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cp-banco">Copiar</span></div>
+        <div class="copy-row" onclick="copiar('12.345.678-9','cp-rut')"><div><div style="font-size:11px;color:var(--mu)">RUT</div><div style="font-weight:600">12.345.678-9</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cp-rut">Copiar</span></div>
+        <div class="copy-row" onclick="copiar('0001234567890','cp-cta')"><div><div style="font-size:11px;color:var(--mu)">Cuenta corriente</div><div style="font-weight:600">0001234567890</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cp-cta">Copiar</span></div>
+        <div class="copy-row" onclick="copiar('pagos@cuadra.app','cp-em')"><div><div style="font-size:11px;color:var(--mu)">Email confirmación</div><div style="font-weight:600">pagos@cuadra.app</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cp-em">Copiar</span></div>
+      </div>
+      <div style="background:var(--indi);border-radius:var(--rs);padding:13px 16px;margin-bottom:14px;border:0.5px solid #C7D2FE">
+        <p style="font-size:13px;color:var(--indd);line-height:1.6">Envía el comprobante a <strong>pagos@cuadra.app</strong> con asunto <strong>"Premium – [tu email]"</strong>. Activamos en menos de 2 horas hábiles.</p>
+      </div>
+      <button class="btn btn-premium btn-full" style="height:54px;font-size:16px;border-radius:14px" onclick="confirmarPago('transfer')">Ya transferí — activar mi cuenta →</button>
+    </div>
+    <div id="tab-khipu" style="display:none">
+      <div class="card card-p" style="text-align:center;margin-bottom:14px">
+        <div style="font-size:48px;margin-bottom:12px">⚡</div>
+        <p style="font-weight:700;font-size:17px;margin-bottom:8px">Pago directo desde tu banco</p>
+        <p style="font-size:13px;color:var(--mu);margin-bottom:20px;line-height:1.5">Sin tarjeta. Khipu inicia el pago directo desde tu app bancaria.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <span style="background:#F1F5F9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600">BancoEstado</span>
+          <span style="background:#F1F5F9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600">Banco de Chile</span>
+          <span style="background:#F1F5F9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600">Santander</span>
+          <span style="background:#F1F5F9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600">BCI y más</span>
+        </div>
+      </div>
+      <button class="btn btn-premium btn-full" style="height:54px;font-size:16px;border-radius:14px" onclick="confirmarPago('khipu')">Pagar $4.990 con Khipu →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ VIEW: PAGO OK ════════ -->
+<div id="v-pago-ok" class="view">
+  <div class="back-nav">
+    <button class="back-btn" onclick="goHome()" aria-label="Inicio"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="back-logo" onclick="goHome()">cuadra</span>
+    <div class="back-spacer"></div>
+  </div>
+  <div class="ok-wrap">
+    <div class="ok-icon">🎉</div>
+    <h1 style="font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px" id="ok-title">¡Bienvenida a Premium!</h1>
+    <p style="color:var(--mu);font-size:15px;margin-bottom:28px;max-width:360px;line-height:1.5" id="ok-sub">Tu cuenta Premium está activa ahora mismo.</p>
+    <div style="background:var(--gi);border-radius:var(--rl);border:0.5px solid #A7F3D0;padding:20px;width:100%;max-width:420px;text-align:left;margin-bottom:28px">
+      <p style="font-weight:700;color:var(--gd);margin-bottom:10px">Resumen del plan</p>
+      <p style="font-size:13px;color:var(--gd);line-height:2" id="ok-resumen"></p>
+    </div>
+    <button class="btn btn-primary btn-lg" onclick="goHome()">Volver al inicio →</button>
+    <p style="font-size:12px;color:var(--muli);margin-top:16px">Te enviaremos un email de confirmación con todos los detalles.</p>
+  </div>
+</div>
+
+<!-- ════════ VIEW: REGISTRO OK ════════ -->
+<div id="v-registro-ok" class="view">
+  <div class="back-nav">
+    <button class="back-btn" onclick="goHome()" aria-label="Inicio"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="back-logo" onclick="goHome()">cuadra</span>
+    <div class="back-spacer"></div>
+  </div>
+  <div class="ok-wrap">
+    <div class="ok-icon">✅</div>
+    <h1 style="font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px" id="reg-ok-name">¡Cuenta creada!</h1>
+    <p style="color:var(--mu);font-size:15px;margin-bottom:28px;max-width:360px;line-height:1.5">Ya puedes acceder a Cuadra con tu email y contraseña.</p>
+    <div style="background:var(--gi);border-radius:var(--rl);border:0.5px solid #A7F3D0;padding:20px;width:100%;max-width:420px;text-align:left;margin-bottom:24px">
+      <p style="font-weight:700;color:var(--gd);margin-bottom:8px">Tu plan activo</p>
+      <p style="font-size:13px;color:var(--gd);line-height:2">Plan Gratis · 3 proyectos · 4 integrantes<br>Puedes activar Premium cuando quieras.</p>
+    </div>
+    <button class="btn btn-primary btn-lg" onclick="goHome()">Volver al inicio →</button>
+    <button class="btn btn-ghost" style="margin-top:10px;height:46px;width:auto;padding:0 24px" onclick="goView('v-pago')">Activar Premium ahora</button>
+  </div>
+</div>
+
+<!-- ════════ VIEW: DEMO ════════ -->
+<div id="v-demo" class="view">
+  <div class="back-nav">
+    <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="back-logo" onclick="goHome()">cuadra</span>
+    <span class="back-title" id="demo-step-lbl">Demo · Paso 1 de 5</span>
+  </div>
+  <div class="demo-bars">
+    <div class="demo-bar" id="dbar1"></div>
+    <div class="demo-bar" id="dbar2"></div>
+    <div class="demo-bar" id="dbar3"></div>
+    <div class="demo-bar" id="dbar4"></div>
+    <div class="demo-bar" id="dbar5"></div>
+  </div>
+  <div style="flex:1;overflow-y:auto">
+    <div style="max-width:540px;margin:0 auto;padding:20px" id="demo-content"></div>
+  </div>
+  <div class="demo-footer" style="max-width:540px;margin:0 auto;width:100%">
+    <button id="demo-prev" class="btn btn-ghost" style="flex:1;height:46px" onclick="prevDemo()">← Anterior</button>
+    <button id="demo-next" class="btn btn-primary" style="flex:2;height:46px" onclick="nextDemo()">Siguiente →</button>
+  </div>
+</div>
+
+
+<script>
+var _cur='v-home', _hist=['v-home'];
+function goView(id){
+  var p=document.getElementById(_cur),n=document.getElementById(id);
+  if(!n||_cur===id)return;
+  if(p)p.classList.remove('active');
+  n.classList.add('active');
+  _hist.push(id);_cur=id;
+  window.scrollTo(0,0);
+  if(id==='v-demo'){_ds=0;_rd();}
+  if(id==='v-pago'){showTab('card');}
+}
+function goBack(){
+  if(_hist.length>1){
+    _hist.pop();
+    var prev=_hist[_hist.length-1];
+    document.getElementById(_cur).classList.remove('active');
+    document.getElementById(prev).classList.add('active');
+    _cur=prev;window.scrollTo(0,0);
+  } else { goHome(); }
+}
+function goHome(){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+  document.getElementById('v-home').classList.add('active');
+  _cur='v-home';_hist=['v-home'];window.scrollTo(0,0);
+}
+function scrollSec(id){
+  if(_cur!=='v-home'){goHome();setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'});},120);}
+  else{var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'});}
+}
+function doRegistro(){
+  var n=(document.getElementById('reg-nombre')||{}).value||'';
+  var e=(document.getElementById('reg-email')||{}).value||'';
+  var p=(document.getElementById('reg-pass')||{}).value||'';
+  n=n.trim();e=e.trim();
+  if(!n){alert('Ingresa tu nombre completo.');return;}
+  if(!e||!e.includes('@')){alert('Ingresa un email válido.');return;}
+  if(p.length<6){alert('La contraseña debe tener al menos 6 caracteres.');return;}
+  var el=document.getElementById('reg-ok-name');
+  if(el)el.textContent='¡Bienvenida, '+n.split(' ')[0]+'!';
+  goView('v-registro-ok');
+}
+function doLogin(){
+  var e=(document.getElementById('login-email')||{}).value||'';
+  var p=(document.getElementById('login-pass')||{}).value||'';
+  if(!e.trim()||!e.includes('@')){alert('Ingresa tu email.');return;}
+  if(p.length<6){alert('Contraseña incorrecta.');return;}
+  goView('v-registro-ok');
+}
+function showTab(t){
+  ['card','transfer','khipu'].forEach(function(k){
+    var tab=document.getElementById('tab-'+k);
+    var btn=document.getElementById('ptab-'+k);
+    if(tab)tab.style.display=k===t?'block':'none';
+    if(btn)btn.className='pay-tab'+(k===t?' on':'');
+  });
+}
+function fmtCard(el){var v=el.value.replace(/\D/g,'').slice(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();}
+function fmtExp(el){var v=el.value.replace(/\D/g,'');if(v.length>=2)v=v.slice(0,2)+'/'+v.slice(2,4);el.value=v;}
+function copiar(txt,id){
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});
+  var el=document.getElementById(id);
+  if(el){el.textContent='¡Copiado!';setTimeout(function(){el.textContent='Copiar';},1500);}
+}
+function confirmarPago(method){
+  var exp=new Date(Date.now()+180*24*60*60*1000);
+  var es=exp.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
+  var t=document.getElementById('ok-title');
+  var s=document.getElementById('ok-sub');
+  var r=document.getElementById('ok-resumen');
+  if(t)t.textContent='¡Bienvenida a Premium!';
+  if(s)s.textContent=method==='transfer'?'Tu cuenta se activará cuando confirmemos la transferencia (menos de 2 horas hábiles).':'Tu cuenta Premium está activa ahora mismo.';
+  if(r)r.innerHTML='Plan Premium CUADRA · 1 semestre<br>Válido hasta: <strong>'+es+'</strong><br>Proyectos ilimitados · 12 integrantes<br>Recordatorios WA+Email · Comprobantes';
+  goView('v-pago-ok');
+}
+// ── DEMO ──
+var _ds=0;
+var _dsteps=[
+  {title:'Proyecto activo',tip:'Valentina pagó los materiales y registró el gasto. Todo el grupo lo ve en tiempo real.',html:'<div style="background:var(--w);border-radius:16px;border:0.5px solid var(--bo);box-shadow:0 4px 16px rgba(0,0,0,.08);overflow:hidden"><div style="padding:13px 16px;border-bottom:0.5px solid var(--bo);display:flex;align-items:center;gap:8px"><div style="font-size:15px;font-weight:800;color:#10B981">cuadra</div><div style="font-size:14px;font-weight:600;flex:1">Maqueta Estructuras</div><span style="background:#FEF2F2;color:#991B1B;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">4 días</span></div><div style="padding:14px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><div style="background:#F8FAFC;border-radius:8px;padding:10px;border:0.5px solid #E2E8F0"><div style="font-size:10px;color:#64748B;font-weight:500">RECAUDADO</div><div style="font-size:18px;font-weight:700;color:#10B981">$25.000</div></div><div style="background:#F8FAFC;border-radius:8px;padding:10px;border:0.5px solid #E2E8F0"><div style="font-size:10px;color:#64748B;font-weight:500">PENDIENTE</div><div style="font-size:18px;font-weight:700;color:#EF4444">$25.000</div></div></div><div style="background:#E2E8F0;border-radius:4px;height:6px;overflow:hidden;margin-bottom:12px"><div style="height:100%;width:50%;background:#10B981;border-radius:4px"></div></div><div style="display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid #E2E8F0"><div style="width:36px;height:36px;border-radius:50%;background:#ECFDF5;color:#065F46;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">VR</div><div style="flex:1"><div style="font-size:13px;font-weight:600">Valentina Rojas</div><div style="font-size:11px;color:#64748B">UdeC · Arquitectura</div></div><span style="background:#ECFDF5;color:#065F46;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Pagador</span></div><div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid #E2E8F0"><div style="width:36px;height:36px;border-radius:50%;background:#EEF2FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">DM</div><div style="flex:1;font-size:13px;font-weight:600">Diego Muñoz</div><span style="background:#ECFDF5;color:#065F46;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Pagado</span></div><div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid #E2E8F0"><div style="width:36px;height:36px;border-radius:50%;background:#FFFBEB;color:#92400E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">CT</div><div style="flex:1;font-size:13px;font-weight:600">Camila Torres</div><span style="background:#FFFBEB;color:#92400E;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Pendiente</span></div><div style="display:flex;align-items:center;gap:8px;padding:9px 0"><div style="width:36px;height:36px;border-radius:50%;background:#FEF2F2;color:#991B1B;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">MV</div><div style="flex:1;font-size:13px;font-weight:600">Matías Vera</div><span style="background:#FEF2F2;color:#991B1B;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Atrasado</span></div></div></div></div>'},
+  {title:'Camila recibe WA + email',tip:'Al registrar el gasto, Cuadra envía WhatsApp y correo simultáneamente con monto, boleta y link de pago.',html:'<div style="background:#fff;border-radius:12px;border:1.5px solid #22C55E;overflow:hidden;margin-bottom:12px"><div style="background:#F0FDF4;padding:10px 14px;border-bottom:0.5px solid #BBF7D0;display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">W</div><div><div style="font-size:13px;font-weight:600;color:#166534">WhatsApp enviado</div><div style="font-size:11px;color:#4ADE80">→ Camila Torres · +56 9 8234 5678</div></div></div><div style="padding:12px 14px;background:#F8FAFC;font-size:13px;line-height:1.65">Hola <strong>Camila</strong> 👋 Debes <strong style="color:#10B981">$9.500</strong> por "Materiales maderera". Vence: 23 mayo. Comprobante adjunto.<div style="margin-top:8px;color:#6366F1;font-size:12px;font-weight:600">→ Pagar: cuadra.app/p/camila</div></div></div><div style="background:#fff;border-radius:12px;border:1.5px solid #6366F1;overflow:hidden"><div style="background:#EEF2FF;padding:10px 14px;border-bottom:0.5px solid #C7D2FE;display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:#6366F1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">@</div><div><div style="font-size:13px;font-weight:600;color:#3730A3">Email enviado</div><div style="font-size:11px;color:#818CF8">Asunto: Tienes una deuda — Maqueta Estructuras</div></div></div><div style="padding:12px 14px;background:#F8FAFC"><div style="background:#ECFDF5;border-radius:6px;padding:10px;border:0.5px solid #A7F3D0;margin-bottom:8px"><div style="font-size:11px;color:#64748B">Monto a pagar</div><div style="font-size:22px;font-weight:700;color:#10B981">$9.500</div></div><div style="background:#10B981;color:#fff;text-align:center;padding:10px;border-radius:8px;font-weight:600;font-size:13px">Pagar ahora →</div></div></div>'},
+  {title:'Camila paga por link',tip:'Camila abre el link, ve la boleta y los datos bancarios precargados. Confirma el pago sin app ni cuenta.',html:'<div style="background:#fff;border-radius:16px;border:0.5px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,.08);overflow:hidden"><div style="padding:10px 16px;border-bottom:0.5px solid #E2E8F0;text-align:center"><div style="font-size:15px;font-weight:800;color:#10B981">cuadra</div><div style="font-size:11px;color:#64748B">Sin registro · sin descarga</div></div><div style="padding:16px;text-align:center"><div style="width:52px;height:52px;border-radius:50%;background:#FFFBEB;color:#92400E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;margin:0 auto 10px">CT</div><div style="font-weight:700;font-size:16px">Camila Torres</div><div style="font-size:13px;color:#64748B;margin-bottom:4px">Materiales maderera</div><div style="font-size:40px;font-weight:800;color:#10B981;letter-spacing:-1px;margin:14px 0">$9.500</div></div><div style="margin:0 14px 12px;border-radius:8px;border:1.5px solid #10B981;overflow:hidden"><div style="padding:8px 12px;background:#ECFDF5;border-bottom:0.5px solid #A7F3D0"><span style="background:#ECFDF5;color:#065F46;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Comprobante · Maderera San Pedro</span></div><div style="height:56px;background:#ECFDF5;display:flex;align-items:center;justify-content:center;font-size:12px;color:#065F46;font-weight:600">Boleta adjunta</div></div><div style="padding:0 14px 8px"><div style="background:#F8FAFC;border-radius:8px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;border:0.5px solid #E2E8F0;margin-bottom:6px"><div><div style="font-size:11px;color:#64748B">Banco</div><div style="font-weight:600">Banco Estado</div></div><span style="font-size:12px;color:#10B981;font-weight:600">Copiar</span></div><div style="background:#F8FAFC;border-radius:8px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;border:0.5px solid #E2E8F0"><div><div style="font-size:11px;color:#64748B">Nº cuenta</div><div style="font-weight:600">12345678</div></div><span style="font-size:12px;color:#10B981;font-weight:600">Copiar</span></div></div><div style="padding:12px 14px 16px;display:flex;justify-content:center"><button onclick="_ds=3;_rd()" style="background:#10B981;color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:700;width:85%;min-height:58px;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(16,185,129,.3)">✓ Ya pagué</button></div></div>'},
+  {title:'Estado actualizado',tip:'El grupo ve al instante que Camila pagó. Los recordatorios se detienen automáticamente. Sin mensajes manuales.',html:'<div style="background:#fff;border-radius:16px;border:0.5px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,.08);padding:18px"><div style="font-weight:700;font-size:14px;color:#10B981;margin-bottom:12px">✓ Camila pagó — grupo actualizado</div><div style="background:#E2E8F0;border-radius:4px;height:8px;overflow:hidden;margin-bottom:6px"><div style="height:100%;width:75%;background:#10B981;border-radius:4px"></div></div><div style="display:flex;justify-content:space-between;margin-bottom:16px;font-size:12px"><span style="color:#10B981;font-weight:600">75% · $37.500</span><span style="color:#EF4444">$12.500 pendiente</span></div><div style="display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid #E2E8F0"><div style="width:36px;height:36px;border-radius:50%;background:#ECFDF5;color:#065F46;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">VR</div><div style="flex:1;font-size:13px;font-weight:600">Valentina Rojas</div><span style="background:#ECFDF5;color:#065F46;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Pagado</span></div><div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid #E2E8F0"><div style="width:36px;height:36px;border-radius:50%;background:#ECFDF5;color:#065F46;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">DM</div><div style="flex:1;font-size:13px;font-weight:600">Diego Muñoz</div><span style="background:#ECFDF5;color:#065F46;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Pagado</span></div><div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid #E2E8F0"><div style="width:36px;height:36px;border-radius:50%;background:#ECFDF5;color:#065F46;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">CT</div><div style="flex:1;font-size:13px;font-weight:600">Camila Torres</div><span style="background:#ECFDF5;color:#065F46;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">¡Pagó ahora!</span></div><div style="display:flex;align-items:center;gap:8px;padding:9px 0"><div style="width:36px;height:36px;border-radius:50%;background:#FEF2F2;color:#991B1B;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">MV</div><div style="flex:1;font-size:13px;font-weight:600">Matías Vera</div><span style="background:#FEF2F2;color:#991B1B;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px">Atrasado</span></div></div></div>'},
+  {title:'¿Lista para empezar?',tip:'Sin más mensajes perdidos. Sin cobrar incómodo. Sin financiar al grupo.',html:'<div style="text-align:center;padding:20px 0"><div style="font-size:56px;margin-bottom:16px">🎉</div><h2 style="font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:10px">¡Así de fácil!</h2><p style="color:#64748B;font-size:15px;line-height:1.6;margin-bottom:28px;max-width:340px;margin-left:auto;margin-right:auto">Sin más mensajes perdidos en WhatsApp ni cobros incómodos.</p><button onclick="goView(\'v-registro\')" style="background:#10B981;color:#fff;border:none;border-radius:14px;padding:0 32px;height:54px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;display:block;width:100%;max-width:320px;margin:0 auto 10px">Crear mi cuenta gratis →</button><button onclick="goHome()" style="background:transparent;color:#64748B;border:1px solid #E2E8F0;border-radius:12px;padding:0 24px;height:46px;font-size:14px;cursor:pointer;font-family:inherit;display:block;width:100%;max-width:320px;margin:0 auto">Volver al inicio</button></div>'}
+];
+function _rd(){
+  var s=_dsteps[_ds];
+  for(var i=1;i<=5;i++){var b=document.getElementById('dbar'+i);if(!b)continue;b.style.background=i-1<_ds?'#10B981':i-1===_ds?'#6366F1':'#E2E8F0';}
+  var lbl=document.getElementById('demo-step-lbl');if(lbl)lbl.textContent='Demo · Paso '+(_ds+1)+' de 5';
+  var c=document.getElementById('demo-content');
+  if(c)c.innerHTML='<div style="background:#EEF2FF;border-radius:16px;padding:14px 16px;margin-bottom:16px;border:0.5px solid #C7D2FE"><div style="font-size:11px;font-weight:700;color:#3730A3;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Paso '+(_ds+1)+' de 5 — '+s.title+'</div><div style="font-size:13px;color:#3730A3;line-height:1.6">'+s.tip+'</div></div>'+s.html;
+  var pb=document.getElementById('demo-prev'),nb=document.getElementById('demo-next');
+  if(pb)pb.style.display=_ds===0?'none':'flex';
+  if(nb){nb.textContent=_ds===4?'Empezar gratis →':'Siguiente →';nb.onclick=_ds===4?function(){goView('v-registro');}:nextDemo;}
+  var dc=document.getElementById('demo-content');if(dc&&dc.parentElement)dc.parentElement.scrollTop=0;
+}
+function nextDemo(){if(_ds<4){_ds++;_rd();}}
+function prevDemo(){if(_ds>0){_ds--;_rd();}}
+showTab('card');
+</script>
+</body>
+</html>
